@@ -1,42 +1,90 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
 body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        font-family: Arial, Helvetica, sans-serif;
-        background: #fff;
-        color: #111;
-      }
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #17213a;
+  background: #f7f9fc;
+}
 
-      ul {
-        max-width: 52rem;
-        margin: 0;
-        padding: 2rem 1.25rem;
-        list-style: none;
-        text-align: center;
-        font-size: clamp(1.75rem, 5vw, 3.5rem);
-        font-weight: 700;
-        line-height: 1.25;
-      }
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 4rem 1.25rem;
+}
 
-      li + li {
-        margin-top: 1.25rem;
-      }
+.content {
+  width: min(100%, 48rem);
+  text-align: center;
+}
 
-      .source {
-        margin-top: 2rem;
-        font-size: 1rem;
-        font-weight: 400;
-      }
+.eyebrow {
+  margin: 0 0 1.5rem;
+  color: #285bc6;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
 
-      .source a {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        color: inherit;
-      }
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
 
-      .source svg {
-        width: 2rem;
-        height: 2rem;
-      }
+.description {
+  max-width: 42rem;
+  margin: 2rem auto 0;
+  color: #42506b;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  line-height: 1.6;
+}
+
+.stat {
+  margin: 2.5rem auto 0;
+  padding: 1.5rem;
+  border: 1px solid #dce4f2;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.stat p {
+  margin: 0;
+  color: #42506b;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.stat strong {
+  color: #285bc6;
+  font-size: 1.65rem;
+}
+
+.official-link {
+  display: inline-block;
+  margin-top: 2rem;
+  color: #285bc6;
+  font-weight: 700;
+  text-underline-offset: 0.25em;
+}
+
+.official-link:hover,
+.official-link:focus-visible {
+  color: #173d8c;
+}
+
+.confetti {
+  position: fixed !important;
+  inset: 0;
+  pointer-events: none;
+}
