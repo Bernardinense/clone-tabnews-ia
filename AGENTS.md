@@ -1,0 +1,19 @@
+# clone-tabnews-ia
+
+Projeto de estudo do curso.dev: reconstruir o TabNews com apoio de agentes de IA.
+
+## Stack
+
+- Next.js com App Router, em JavaScript (sem TypeScript). O código da aplicação fica em app/.
+- Gerenciador de pacotes: npm. Não usar pnpm nem yarn; o lockfile do projeto é o package-lock.json.
+
+## Comandos
+
+- npm run dev: inicia o servidor de desenvolvimento.
+- npm run build: gera a versão de produção.
+- npm run start: inicia a versão de produção depois do build.
+
+## Como trabalhar
+
+- Escreva textos, mensagens de commit e respostas em português do Brasil.
+- Avise antes de instalar dependências ou rodar comandos que alterem o projeto.
