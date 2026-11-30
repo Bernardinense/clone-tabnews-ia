@@ -16,4 +16,4 @@ Projeto de estudo do curso.dev: reconstruir o TabNews com apoio de agentes de IA
 ## Como trabalhar
 
 - Escreva textos, mensagens de commit e respostas em português do Brasil.
-- Avise antes de instalar dependências ou rodar comandos que alterem o projeto.
+- Antes de instalar ou atualizar dependências, ou de rodar comandos que alterem o projeto fora do que foi pedido, explique o que vai fazer e espere a minha autorização.
