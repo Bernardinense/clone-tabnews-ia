@@ -10,10 +10,13 @@ export default function ConfettiOnLoad() {
   const [reduceMotion, setReduceMotion] = useState(true);
 
   useEffect(() => {
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
     const updateViewport = () =>
       setViewport({ width: window.innerWidth, height: window.innerHeight });
-    const updateMotionPreference = () => setReduceMotion(motionPreference.matches);
+    const updateMotionPreference = () =>
+      setReduceMotion(motionPreference.matches);
 
     updateViewport();
     updateMotionPreference();
