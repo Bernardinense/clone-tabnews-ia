@@ -1,0 +1,8 @@
+# Arquivos gerados ou mantidos por ferramentas externas.
+.agents/
+package-lock.json
+skills-lock.json
+
+# Instruções para agentes, fora do escopo da formatação.
+AGENTS.md
+CLAUDE.md
