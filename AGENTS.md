@@ -12,6 +12,9 @@ Projeto de estudo do curso.dev: reconstruir o TabNews com apoio de agentes de IA
 - npm run dev: inicia o servidor de desenvolvimento.
 - npm run build: gera a versão de produção.
 - npm run start: inicia a versão de produção depois do build.
+- npm run lint: verifica o código com ESLint.
+- npm run format: formata os arquivos com Prettier.
+- npm run format:check: confere a formatação sem alterar arquivos.
 
 ## Como trabalhar
 
