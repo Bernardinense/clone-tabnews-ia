@@ -26,7 +26,7 @@ export default async function Page() {
       <ConfettiOnLoad />
       <section className="content" aria-labelledby="page-title">
         <p className="eyebrow">TabNews</p>
-        <h1 id="page-title">Home quebrada de propósito</h1>
+        <h1 id="page-title">Em Construção</h1>
         <p className="description">
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
           internet para quem trabalha com tecnologia e precisa consumir
