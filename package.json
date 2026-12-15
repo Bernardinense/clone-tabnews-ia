@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "test": "npm run build && vitest run",
+    "start": "node --env-file-if-exists=.env.development --env-file-if-exists=.env.development.local ./node_modules/next/dist/bin/next start",
+    "test": "npm run build && node --env-file-if-exists=.env.development --env-file-if-exists=.env.development.local ./node_modules/vitest/vitest.mjs run",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "next": "16.2.12",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-confetti": "^6.4.0",
     "react-dom": "19.3.1"
