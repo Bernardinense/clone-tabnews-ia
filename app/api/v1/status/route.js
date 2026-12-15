@@ -16,7 +16,7 @@ export async function GET() {
     `);
     return Response.json({
       updated_at: new Date().toISOString(),
-      dependencies: { database: { ...rows[0], version: "0.0.0" } },
+      dependencies: { database: rows[0] },
     });
   } finally {
     await client.end();
