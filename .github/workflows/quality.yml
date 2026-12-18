@@ -42,6 +42,19 @@ jobs:
 
   vitest:
     runs-on: ubuntu-latest
+    services:
+      database:
+        image: postgres:19.0
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: clone_tabnews_ia
+        ports:
+          - "127.0.0.1:5432:5432"
+        options: >-
+          --health-cmd "pg_isready -U postgres -d clone_tabnews_ia"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - name: Obter código
         uses: actions/checkout@v7.0.1
@@ -54,5 +67,10 @@ jobs:
           cache: npm
       - name: Instalar dependências
         run: npm ci
-      - name: Verificar páginas com Vitest
+      - name: Verificar rotas com Vitest e PostgreSQL
         run: npm test
+        env:
+          DATABASE_HOST: 127.0.0.1
+          DATABASE_PORT: "5432"
+          POSTGRES_USER: postgres
+          POSTGRES_DB: clone_tabnews_ia
