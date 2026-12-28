@@ -1,64 +1,95 @@
 import pg from "pg";
-import { expect, test, vi } from "vitest";
+import { expect, test } from "vitest";
 import { getDatabaseConfig } from "../app/lib/database-config.mjs";
 
 const { Client } = pg;
 
-test("a conexão usa a porta publicada no host por padrão", () => {
-  vi.stubEnv("DATABASE_URL", undefined);
-  vi.stubEnv("DATABASE_HOST", undefined);
-  vi.stubEnv("DATABASE_PORT", undefined);
+function withEnvironment(overrides, run) {
+  const previous = new Map(
+    Object.keys(overrides).map((key) => [key, process.env[key]]),
+  );
+
   try {
-    const config = getDatabaseConfig();
-    expect(config.host).toBe("127.0.0.1");
-    expect(config.port).toBe(5433);
+    for (const [key, value] of Object.entries(overrides)) {
+      if (value === undefined) {
+        delete process.env[key];
+      } else {
+        process.env[key] = value;
+      }
+    }
+    return run();
   } finally {
-    vi.unstubAllEnvs();
+    for (const [key, value] of previous) {
+      if (value === undefined) {
+        delete process.env[key];
+      } else {
+        process.env[key] = value;
+      }
+    }
   }
+}
+
+test("a conexão usa a porta publicada no host por padrão", () => {
+  withEnvironment(
+    {
+      DATABASE_URL: undefined,
+      DATABASE_HOST: undefined,
+      DATABASE_PORT: undefined,
+    },
+    () => {
+      const config = getDatabaseConfig();
+      expect(config.host).toBe("127.0.0.1");
+      expect(config.port).toBe(5433);
+    },
+  );
 });
 
 test("a conexão aceita endereço e porta do ambiente local", () => {
-  vi.stubEnv("DATABASE_URL", undefined);
-  vi.stubEnv("DATABASE_HOST", "db.internal");
-  vi.stubEnv("DATABASE_PORT", "6543");
-  try {
-    const config = getDatabaseConfig();
-    expect(config.host).toBe("db.internal");
-    expect(config.port).toBe(6543);
-  } finally {
-    vi.unstubAllEnvs();
-  }
+  withEnvironment(
+    {
+      DATABASE_URL: undefined,
+      DATABASE_HOST: "db.internal",
+      DATABASE_PORT: "6543",
+    },
+    () => {
+      const config = getDatabaseConfig();
+      expect(config.host).toBe("db.internal");
+      expect(config.port).toBe(6543);
+    },
+  );
 });
 
 test("DATABASE_URL prevalece sobre credenciais separadas e habilita SSL", () => {
   const url =
     "postgresql://neon:senha-ficticia@db.example.com/neondb?sslmode=require";
-  vi.stubEnv("DATABASE_URL", url);
-  vi.stubEnv("DATABASE_HOST", "outro-host.example.com");
-  vi.stubEnv("DATABASE_PORT", "5444");
-  vi.stubEnv("POSTGRES_USER", "outro-usuario");
-  try {
-    const config = getDatabaseConfig();
-    expect(config).toEqual({
-      connectionString: url,
-      ssl: true,
-      connectionTimeoutMillis: 5_000,
-    });
-    const client = new Client(config);
-    expect(client.connectionParameters.host).toBe("db.example.com");
-    expect(client.connectionParameters.user).toBe("neon");
-    expect(client.connectionParameters.ssl).toBeTruthy();
-  } finally {
-    vi.unstubAllEnvs();
-  }
+  withEnvironment(
+    {
+      DATABASE_URL: url,
+      DATABASE_HOST: "outro-host.example.com",
+      DATABASE_PORT: "5444",
+      POSTGRES_USER: "outro-usuario",
+    },
+    () => {
+      const config = getDatabaseConfig();
+      expect(config).toEqual({
+        connectionString: url,
+        ssl: true,
+        connectionTimeoutMillis: 5_000,
+      });
+      const client = new Client(config);
+      expect(client.connectionParameters.host).toBe("db.example.com");
+      expect(client.connectionParameters.user).toBe("neon");
+      expect(client.connectionParameters.ssl).toBeTruthy();
+    },
+  );
 });
 
 test("DATABASE_URL sem sslmode também habilita SSL", () => {
-  vi.stubEnv("DATABASE_URL", "postgresql://usuario:senha@db.example.com/banco");
-  try {
-    const client = new Client(getDatabaseConfig());
-    expect(client.connectionParameters.ssl).toBe(true);
-  } finally {
-    vi.unstubAllEnvs();
-  }
+  withEnvironment(
+    { DATABASE_URL: "postgresql://usuario:senha@db.example.com/banco" },
+    () => {
+      const client = new Client(getDatabaseConfig());
+      expect(client.connectionParameters.ssl).toBe(true);
+    },
+  );
 });
